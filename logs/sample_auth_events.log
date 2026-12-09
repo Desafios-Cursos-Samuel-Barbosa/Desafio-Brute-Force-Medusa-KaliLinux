@@ -1,0 +1,10 @@
+2026-12-09T19:10:01 vsftpd[1420]: [msfadmin] FAIL LOGIN: Client "192.168.56.101"
+2026-12-09T19:10:02 vsftpd[1421]: [admin] FAIL LOGIN: Client "192.168.56.101"
+2026-12-09T19:10:03 vsftpd[1422]: [root] FAIL LOGIN: Client "192.168.56.101"
+2026-12-09T19:10:04 vsftpd[1423]: [user] FAIL LOGIN: Client "192.168.56.101"
+2026-12-09T19:10:05 vsftpd[1424]: [service] FAIL LOGIN: Client "192.168.56.101"
+2026-12-09T19:12:10 smbd[2104]: authentication failure; user=msfadmin rhost=192.168.56.101
+2026-12-09T19:12:11 smbd[2105]: authentication failure; user=service rhost=192.168.56.101
+2026-12-09T19:12:12 smbd[2106]: authentication failure; user=postgres rhost=192.168.56.101
+2026-12-09T19:12:13 smbd[2107]: authentication failure; user=user rhost=192.168.56.101
+2026-12-09T19:12:14 smbd[2108]: authentication failure; user=admin rhost=192.168.56.101

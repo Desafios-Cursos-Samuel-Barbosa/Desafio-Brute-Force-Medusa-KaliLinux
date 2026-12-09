@@ -1,0 +1,49 @@
+# /etc/fail2ban/jail.local
+# Exemplo de configuração de mitigação contra ataques de força bruta e password spraying.
+# Aplicar em servidores de produção (NÃO aplicar antes de concluir os testes no Metasploitable 2).
+
+[DEFAULT]
+# Tempo de banimento (1 hora)
+bantime = 3600
+# Janela de tempo para contabilizar falhas (10 minutos)
+findtime = 600
+# Número máximo de tentativas falhas antes do bloqueio
+maxretry = 5
+# IPs confiáveis que não devem ser bloqueados (ex.: loopback)
+ignoreip = 127.0.0.1/8 ::1
+
+# Ação padrão: bloquear IP via iptables/nftables e registrar log
+banaction = iptables-multiport
+
+[vsftpd]
+enabled = true
+port = ftp,ftp-data,ftps,ftps-data
+filter = vsftpd
+logpath = /var/log/vsftpd.log
+maxretry = 3
+bantime = 1800
+
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+bantime = 3600
+
+[apache-auth]
+enabled = true
+port = http,https
+filter = apache-auth
+logpath = /var/log/apache2/*error.log
+maxretry = 5
+bantime = 1800
+
+[samba]
+enabled = true
+port = 139,445
+filter = samba
+logpath = /var/log/samba/log.*
+maxretry = 5
+findtime = 900
+bantime = 3600

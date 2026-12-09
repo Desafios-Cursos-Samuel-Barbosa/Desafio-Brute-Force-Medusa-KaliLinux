@@ -1,0 +1,11 @@
+root
+admin
+msfadmin
+user
+service
+postgres
+ftp
+guest
+test
+backup
+www-data
